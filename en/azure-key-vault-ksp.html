@@ -1,0 +1,102 @@
+---
+layout: default
+lang: en
+permalink: /products/azure-key-vault-ksp/
+alt: /nl/producten/azure-key-vault-ksp/
+title: "Azure Key Vault KSP"
+description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that lets AD CS keep its CA private key in Azure Key Vault. Pre-release, source available."
+---
+
+<section class="section">
+  <p class="eyebrow">Product · Pre-release</p>
+  <h1>Your CA key, kept in Azure Key Vault.</h1>
+  <p class="lead">
+    SECOTRON Azure Key Vault KSP is a Windows CNG Key Storage Provider that lets
+    Active Directory Certificate Services (AD CS) keep the CA's private key in
+    Azure Key Vault. Every signature is a Key Vault <code>sign</code> call — the
+    private key never leaves Key Vault.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/secotron/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+    <a class="btn btn-ghost" href="https://github.com/secotron/azure-key-vault-key-storage-provider/blob/main/docs/diagrams/architecture.png" target="_blank" rel="noopener">Architecture diagram &#8599;</a>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <h2>🔐 Why</h2>
+  <p class="lead">
+    Protecting a CA key usually means buying and running an HSM. With this
+    provider, an Azure-hosted CA can use Key Vault instead — including FIPS 140-3
+    Level 3 HSM-backed keys on Key Vault Premium or Managed HSM — with Azure RBAC,
+    Azure logging and no key export.
+  </p>
+</section>
+
+<section class="section">
+  <h2>⚙️ How it works</h2>
+  <div class="service-grid">
+    <article class="service-card">
+      <span class="ic">🪪</span>
+      <h3>No secrets on the CA</h3>
+      <p>Authenticates with the server's Azure managed identity. Nothing to store, rotate or leak on the CA server.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🗝️</span>
+      <h3>Keys stay in Key Vault</h3>
+      <p>Keys are created in Key Vault and referenced by name in a small JSON config. Standard (software keys), Premium and Managed HSM (HSM-backed keys).</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">✍️</span>
+      <h3>RSA and ECDSA</h3>
+      <p>RSA (PKCS#1 with SHA-256/384/512) and ECDSA on P-256, P-384 and P-521.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">📋</span>
+      <h3>Diagnosable</h3>
+      <p>Windows Event Log entries with stable event IDs. Optional Application Insights telemetry, off by default.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🧪 Status</h2>
+  <p class="lead">
+    Pre-release — not yet recommended for production. Automated tests on Windows
+    Server 2022 (Azure VM) cover:
+  </p>
+  <ul class="packages">
+    <li>Standalone root CA</li>
+    <li>Software RSA keys</li>
+    <li>HSM-backed RSA keys</li>
+    <li>HSM-backed ECDSA P-256 keys</li>
+    <li>Certificate issuance</li>
+    <li>CRL publication</li>
+    <li>CA service restart</li>
+    <li>CA certificate renewal</li>
+  </ul>
+  <div class="callout">
+    <strong>Not yet tested.</strong> Enterprise and subordinate CAs, OCSP, and
+    other Windows Server versions. Testing on Windows Server 2019 and 2025 is
+    being added. Feedback from testers is very welcome.
+  </div>
+</section>
+
+<section class="section">
+  <h2>📄 License &amp; support</h2>
+  <p class="lead">
+    Source available under the Functional Source License 1.1 with an Apache-2.0
+    future license (FSL-1.1-ALv2). Free to use and modify — including to run your
+    own CA — as long as you do not offer it as a competing commercial product.
+    Each release becomes Apache-2.0 after two years.
+  </p>
+  <p class="lead">
+    Questions? Email <a href="mailto:support@secotron.eu">support@secotron.eu</a>.
+    Want to support the work? Sponsor via
+    <a href="https://github.com/sponsors/thomasgeens" target="_blank" rel="noopener">GitHub Sponsors &#8599;</a>
+    or <a href="https://www.buymeacoffee.com/thomas.geens" target="_blank" rel="noopener">Buy Me a Coffee &#8599;</a>.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/secotron/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">Get it on GitHub &#8599;</a>
+    <a class="btn btn-ghost" href="{{ '/contact/' | relative_url }}">Talk to us about your PKI</a>
+  </div>
+</section>

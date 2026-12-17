@@ -1,0 +1,103 @@
+---
+layout: default
+lang: nl
+permalink: /nl/producten/azure-key-vault-ksp/
+alt: /products/azure-key-vault-ksp/
+title: "Azure Key Vault KSP"
+description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provider waarmee AD CS de private sleutel van de CA in Azure Key Vault bewaart. Pre-release, broncode beschikbaar."
+---
+
+<section class="section">
+  <p class="eyebrow">Product · Pre-release</p>
+  <h1>Uw CA-sleutel, veilig in Azure Key Vault.</h1>
+  <p class="lead">
+    SECOTRON Azure Key Vault KSP is een Windows CNG Key Storage Provider waarmee
+    Active Directory Certificate Services (AD CS) de private sleutel van de CA in
+    Azure Key Vault bewaart. Elke handtekening is een <code>sign</code>-aanroep
+    naar Key Vault — de private sleutel verlaat Key Vault nooit.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/secotron/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">Bekijk op GitHub &#8599;</a>
+    <a class="btn btn-ghost" href="https://github.com/secotron/azure-key-vault-key-storage-provider/blob/main/docs/diagrams/architecture.png" target="_blank" rel="noopener">Architectuurschema &#8599;</a>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <h2>🔐 Waarom</h2>
+  <p class="lead">
+    Een CA-sleutel beschermen betekent doorgaans een HSM aankopen en beheren. Met
+    deze provider kan een CA in Azure in de plaats Key Vault gebruiken — ook
+    HSM-sleutels met FIPS 140-3 Level 3 op Key Vault Premium of Managed HSM — met
+    Azure RBAC, logging in Azure en zonder dat de sleutel ooit geëxporteerd wordt.
+  </p>
+</section>
+
+<section class="section">
+  <h2>⚙️ Hoe het werkt</h2>
+  <div class="service-grid">
+    <article class="service-card">
+      <span class="ic">🪪</span>
+      <h3>Geen secrets op de CA</h3>
+      <p>Authenticatie via de managed identity van de Azure-server. Niets om op de CA-server te bewaren, te roteren of te lekken.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🗝️</span>
+      <h3>Sleutels blijven in Key Vault</h3>
+      <p>Sleutels worden in Key Vault aangemaakt en bij naam opgeroepen in een kleine JSON-configuratie. Standard (softwaresleutels), Premium en Managed HSM (HSM-sleutels).</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">✍️</span>
+      <h3>RSA en ECDSA</h3>
+      <p>RSA (PKCS#1 met SHA-256/384/512) en ECDSA op P-256, P-384 en P-521.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">📋</span>
+      <h3>Goed te diagnosticeren</h3>
+      <p>Meldingen in het Windows-logboek met vaste event-ID's. Optionele telemetrie via Application Insights, standaard uitgeschakeld.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🧪 Status</h2>
+  <p class="lead">
+    Pre-release — nog niet aanbevolen voor productie. Geautomatiseerde tests op
+    Windows Server 2022 (Azure-VM) dekken:
+  </p>
+  <ul class="packages">
+    <li>Standalone root-CA</li>
+    <li>RSA-softwaresleutels</li>
+    <li>RSA-sleutels in HSM</li>
+    <li>ECDSA P-256-sleutels in HSM</li>
+    <li>Uitgifte van certificaten</li>
+    <li>Publicatie van CRL's</li>
+    <li>Herstart van de CA-service</li>
+    <li>Vernieuwing van het CA-certificaat</li>
+  </ul>
+  <div class="callout">
+    <strong>Nog niet getest.</strong> Enterprise- en subordinate CA's, OCSP en
+    andere versies van Windows Server. Tests op Windows Server 2019 en 2025 worden
+    toegevoegd. Feedback van testers is meer dan welkom.
+  </div>
+</section>
+
+<section class="section">
+  <h2>📄 Licentie &amp; support</h2>
+  <p class="lead">
+    De broncode is beschikbaar onder de Functional Source License 1.1 met
+    Apache-2.0 als toekomstige licentie (FSL-1.1-ALv2). U mag de software vrij
+    gebruiken en aanpassen — ook om uw eigen CA te draaien — zolang u er geen
+    concurrerend commercieel aanbod mee bouwt. Elke release wordt na twee jaar
+    Apache-2.0.
+  </p>
+  <p class="lead">
+    Vragen? Mail naar <a href="mailto:support@secotron.eu">support@secotron.eu</a>.
+    Wilt u het werk steunen? Dat kan via
+    <a href="https://github.com/sponsors/thomasgeens" target="_blank" rel="noopener">GitHub Sponsors &#8599;</a>
+    of <a href="https://www.buymeacoffee.com/thomas.geens" target="_blank" rel="noopener">Buy Me a Coffee &#8599;</a>.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://github.com/secotron/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">Download via GitHub &#8599;</a>
+    <a class="btn btn-ghost" href="{{ '/nl/contact/' | relative_url }}">Bespreek uw PKI met ons</a>
+  </div>
+</section>
