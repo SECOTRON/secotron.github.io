@@ -57,7 +57,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     <article class="service-card">
       <span class="ic">🪪</span>
       <h3>Geen geheimen op de CA</h3>
-      <p>Aanbevolen: een managed identity, dus niets om te bewaren of te roteren. Een service principal met een certificaat of een met DPAPI beschermd secret werkt ook, maar raden we af.</p>
+      <p>Aanbevolen: een managed identity, dus niets om te bewaren of te roteren. Een service principal met een certificaat (of een secret in de LSA-opslag van Windows) werkt ook, maar raden we af.</p>
     </article>
     <article class="service-card">
       <span class="ic">🌐</span>
@@ -81,21 +81,44 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
   <h2>🛡️ Compliance</h2>
   <p class="lead">
     De Key Vault-tier bepaalt het beveiligingsniveau: Standard bewaart
-    softwaresleutels (FIPS 140 Level 1), Premium gebruikt HSM's met FIPS 140
-    Level 3, en Managed HSM voegt daar een HSM-pool voor u alleen aan toe, met uw
-    eigen security domain. De opzet sluit aan op ISO/IEC 27001 (onder meer
-    A.8.24), NIS2 artikel 21, CIS, CSA CCM, PCI DSS en NIST. Publiek vertrouwde
-    TLS-CA's (CA/B Forum Baseline Requirements) hebben Premium of Managed HSM nodig.
+    softwaresleutels (FIPS 140 Level 1), Premium gebruikt HSM's die volgens
+    Microsoft FIPS 140-3 Level 3 halen, en Managed HSM voegt daar een HSM-pool
+    voor u alleen aan toe, met uw eigen security domain. De opzet sluit aan op
+    ISO/IEC 27001 (onder meer A.8.24), NIS2 artikel 21, CIS, CSA CCM, NIST en,
+    als de CA-sleutel binnen de scope valt, PCI DSS v4.0.1. Managed HSM kan
+    geschikt zijn voor een publiek vertrouwde uitgevende CA (CA/B Forum Baseline
+    Requirements): stem dat af met uw auditor.
   </p>
   <figure class="diagram">
-    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/compliance.nl.dark.svg' | relative_url }}" alt="Compliance: Standard (softwaresleutels, FIPS 140 Level 1, voor lab en CA's met lage eisen), Premium (HSM-sleutels, FIPS 140 Level 3, voor de meeste root- en uitgevende CA's, ongeveer 1 tot 5 dollar per sleutel per maand) en Managed HSM (eigen HSM, uw security domain, FIPS 140 Level 3). ISO/IEC 27001, NIS2, CIS Controls en CSA CCM worden op elke tier ondersteund; NIST deels op Standard; PCI DSS en de CA/B Forum Baseline Requirements vragen Premium of Managed HSM. Geen juridisch of auditadvies." width="1122" height="692" loading="lazy" decoding="async" />
-    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/compliance.nl.light.svg' | relative_url }}" alt="Compliance: Standard (softwaresleutels, FIPS 140 Level 1, voor lab en CA's met lage eisen), Premium (HSM-sleutels, FIPS 140 Level 3, voor de meeste root- en uitgevende CA's, ongeveer 1 tot 5 dollar per sleutel per maand) en Managed HSM (eigen HSM, uw security domain, FIPS 140 Level 3). ISO/IEC 27001, NIS2, CIS Controls en CSA CCM worden op elke tier ondersteund; NIST deels op Standard; PCI DSS en de CA/B Forum Baseline Requirements vragen Premium of Managed HSM. Geen juridisch of auditadvies." width="1122" height="692" loading="lazy" decoding="async" />
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/compliance.nl.dark.svg' | relative_url }}" alt="Compliance: Standard (softwaresleutels, FIPS 140 Level 1, voor lab en CA's met lage eisen), Premium (HSM-sleutels, FIPS 140-3 Level 3, voor de meeste root- en uitgevende CA's, ongeveer 1 tot 5 dollar per sleutel per maand) en Managed HSM (eigen HSM, uw security domain, FIPS 140-3 Level 3). ISO/IEC 27001, NIS2, CIS Controls en CSA CCM worden op elke tier ondersteund; NIST deels op Standard; PCI DSS v4.0.1 (als de CA-sleutel in scope is) vraagt Premium of Managed HSM; voor de CA/B Forum Baseline Requirements zijn Premium en Managed HSM slechts een deel van het antwoord: overleg met uw auditor. Geen juridisch of auditadvies." width="1122" height="692" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/compliance.nl.light.svg' | relative_url }}" alt="Compliance: Standard (softwaresleutels, FIPS 140 Level 1, voor lab en CA's met lage eisen), Premium (HSM-sleutels, FIPS 140-3 Level 3, voor de meeste root- en uitgevende CA's, ongeveer 1 tot 5 dollar per sleutel per maand) en Managed HSM (eigen HSM, uw security domain, FIPS 140-3 Level 3). ISO/IEC 27001, NIS2, CIS Controls en CSA CCM worden op elke tier ondersteund; NIST deels op Standard; PCI DSS v4.0.1 (als de CA-sleutel in scope is) vraagt Premium of Managed HSM; voor de CA/B Forum Baseline Requirements zijn Premium en Managed HSM slechts een deel van het antwoord: overleg met uw auditor. Geen juridisch of auditadvies." width="1122" height="692" loading="lazy" decoding="async" />
   </figure>
   <p>
     Geen juridisch of auditadvies: uw auditor beslist. De volledige koppeling per
     control en een checklist om uw opzet voor een audit te verstevigen vindt u in
     <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">COMPLIANCE.md &#8599;</a> (Engels).
   </p>
+</section>
+
+<section class="section">
+  <h2>🔒 Beveiliging</h2>
+  <p class="lead">
+    Verstevigd na een onafhankelijke security review:
+  </p>
+  <ul class="product-points">
+    <li><strong>Beperkte toegang:</strong> alleen SYSTEM, beheerders met verhoogde rechten en de accounts die u toelaat, kunnen een CA-sleutel gebruiken.</li>
+    <li><strong>Afgeschermde configuratie:</strong> het installatiepakket maakt de configuratiemap aan voor alleen SYSTEM en beheerders, en de provider weigert een configuratie die iemand anders kan wijzigen.</li>
+    <li><strong>Geen geheimen in bestanden:</strong> een managed identity is aanbevolen; het secret van een service principal staat in de LSA-opslag van Windows.</li>
+    <li><strong>Strikte allowlists:</strong> tokens gaan alleen naar Key Vault-, Managed HSM- en Entra ID-hosts van de Azure-clouds; elke bewerking heeft een tijdslimiet en handtekeningen worden lokaal gecontroleerd.</li>
+  </ul>
+  <div class="callout">
+    <strong>Behandel de CA-server als Tier 0.</strong> Code die op de CA-server
+    draait, of Azure-rollen waarmee iemand code op de VM kan uitvoeren, kunnen met
+    de CA-sleutel ondertekenen. Bescherm de CA-VM, de resourcegroep, de identity
+    en de vault zoals uw domeincontrollers, beperk de toegang tot IMDS en schakel
+    publieke toegang tot de vault uit. Zie het
+    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TECHNICAL.md#-security-model" target="_blank" rel="noopener">beveiligingsmodel &#8599;</a> (Engels).
+  </div>
 </section>
 
 <section class="section">
@@ -122,7 +145,9 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
   </div>
   <p>
     Toeleveringsketen: elke release bevat een SBOM en build-provenance-attestaties
-    (<code>gh attestation verify</code>), en releases zijn onwijzigbaar. Installeer
+    (<code>gh attestation verify</code>), en releases zijn onwijzigbaar. De
+    C-runtime is statisch gelinkt, dus een Visual C++ Redistributable is niet
+    nodig. Installeer
     de MSI via GitHub Releases; via winget (<code>SECOTRON.AzureKeyVaultKSP</code>)
     zodra het pakket daar beschikbaar is.
   </p>
