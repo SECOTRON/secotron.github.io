@@ -2656,6 +2656,27 @@ body.theme-light .search-panel .chip[data-type="category"] {
   color: var(--brand-gold);
 }
 
+/* Diagrams: draw.io exports in a dark and a light variant, swapped with the theme toggle */
+.diagram {
+  margin: 2rem 0 0;
+}
+.diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.diagram .diagram-light {
+  display: none;
+}
+body.theme-light .diagram .diagram-dark {
+  display: none;
+}
+body.theme-light .diagram .diagram-light {
+  display: block;
+}
+
 /* Contact form */
 .contact-form {
   display: grid;

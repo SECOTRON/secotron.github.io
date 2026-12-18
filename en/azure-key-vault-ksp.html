@@ -30,10 +30,18 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     Level 3 HSM-backed keys on Key Vault Premium or Managed HSM — with Azure RBAC,
     Azure logging and no key export.
   </p>
+  <figure class="diagram">
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/comparison.en.dark.svg' | relative_url }}" alt="Comparison: a key on the CA server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 on Premium or Managed HSM, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/comparison.en.light.svg' | relative_url }}" alt="Comparison: a key on the CA server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 on Premium or Managed HSM, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
+  </figure>
 </section>
 
 <section class="section">
   <h2>⚙️ How it works</h2>
+  <figure class="diagram">
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/architecture.en.dark.svg' | relative_url }}" alt="How it works: AD CS calls Windows CNG (ncrypt.dll), which calls the SECOTRON Azure Key Vault KSP. The KSP gets a token from the VM's managed identity and sends only the digest to Azure Key Vault (Standard, Premium or Managed HSM), which returns the signature. The private key never leaves Key Vault." width="1122" height="602" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/architecture.en.light.svg' | relative_url }}" alt="How it works: AD CS calls Windows CNG (ncrypt.dll), which calls the SECOTRON Azure Key Vault KSP. The KSP gets a token from the VM's managed identity and sends only the digest to Azure Key Vault (Standard, Premium or Managed HSM), which returns the signature. The private key never leaves Key Vault." width="1122" height="602" loading="lazy" decoding="async" />
+  </figure>
   <div class="service-grid">
     <article class="service-card">
       <span class="ic">🪪</span>

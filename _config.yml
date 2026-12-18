@@ -38,6 +38,8 @@ exclude:
   - cspell.json
   - Brewfile
   - "*.code-workspace"
+  # draw.io sources stay in the repo next to their SVG exports, but are not published
+  - "*.drawio"
 
 sass:
   style: compressed
