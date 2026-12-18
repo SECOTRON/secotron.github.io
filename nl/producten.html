@@ -32,21 +32,23 @@ description: "Kleine, gerichte securityproducten van SECOTRON, gebouwd naast het
           </ul>
           <h2 id="product-akv-ksp">SECOTRON Azure Key Vault KSP</h2>
           <p>
-            Bewaar de private sleutels van uw AD CS-CA in Azure Key Vault — Standard,
-            Premium HSM of Managed HSM. Ongeveer $1–$5 per sleutel per maand, in
+            Bewaar de private sleutels van uw AD CS-CA in Azure Key Vault — Standard
+            of Premium HSM. Ongeveer $1–$5 per sleutel per maand, in
             plaats van tienduizenden euro's voor een HSM-paar.
           </p>
         </div>
         <ul class="product-points">
           <li>Windows CNG Key Storage Provider: AD CS ondertekent via Key Vault; de private sleutel verlaat Key Vault nooit</li>
-          <li>RSA 2048–4096 en ECDSA P-256, P-384 en P-521</li>
+          <li>RSA 2048 / 4096 en ECDSA P-256, met software- en HSM-sleutels</li>
           <li>Managed identity: geen geheimen op de CA-server</li>
+          <li>CA-certificaat vernieuwen met dezelfde sleutel of een nieuwe Key Vault-sleutel</li>
           <li>Verstevigd na een onafhankelijke security review: beperkte toegang tot de sleutel, afgeschermde configuratie, secrets in de LSA-opslag, strikte allowlists voor hosts</li>
-          <li>Private endpoints, afgeschermde vaults, proxy's en TLS-inspectie</li>
-          <li>End-to-end getest op Windows Server 2019, 2022 en 2025</li>
+          <li>Standalone root- en subordinate CA's bij elke build end-to-end getest op Azure-VM's met Windows Server 2022; 2019 en 2025 (Desktop en Core) in de CI-testmatrix</li>
+          <li>Nieuw en nog niet gevalideerd: servers met Azure Arc, Managed HSM en meer: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers gezocht</a></li>
         </ul>
         <div class="btn-row">
           <a class="btn btn-primary" href="{{ '/nl/producten/azure-key-vault-ksp/' | relative_url }}">Meer info</a>
+          <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">Downloaden &#8599;</a>
           <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">GitHub &#8599;</a>
         </div>
       </div>
