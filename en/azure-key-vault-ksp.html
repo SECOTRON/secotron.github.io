@@ -4,7 +4,7 @@ lang: en
 permalink: /products/azure-key-vault-ksp/
 alt: /nl/producten/azure-key-vault-ksp/
 title: "Azure Key Vault KSP"
-description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that lets AD CS keep its CA private key in Azure Key Vault. Pre-release, source available."
+description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that lets AD CS keep its CA private key in Azure Key Vault (Standard, Premium HSM or Managed HSM). Pre-release, source available on GitHub."
 ---
 
 <section class="section">
@@ -17,18 +17,18 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     private key never leaves Key Vault.
   </p>
   <div class="btn-row">
-    <a class="btn btn-primary" href="https://github.com/secotron/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">View on GitHub &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/secotron/azure-key-vault-key-storage-provider/blob/main/docs/diagrams/architecture.png" target="_blank" rel="noopener">Architecture diagram &#8599;</a>
+    <a class="btn btn-primary" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+    <a class="btn btn-ghost" href="#how-it-works">How it works &#8595;</a>
   </div>
 </section>
 
 <section class="section section-tight">
   <h2>🔐 Why</h2>
   <p class="lead">
-    Protecting a CA key usually means buying and running an HSM. With this
-    provider, an Azure-hosted CA can use Key Vault instead — including FIPS 140-3
-    Level 3 HSM-backed keys on Key Vault Premium or Managed HSM — with Azure RBAC,
-    Azure logging and no key export.
+    Protecting a CA key usually means buying and running an HSM pair: tens of
+    thousands of euros plus support. With this provider an Azure-hosted CA uses
+    Key Vault instead — an HSM-backed key on Key Vault Premium costs about
+    $1–$5 per key per month — with Azure RBAC, Azure logging and no key export.
   </p>
   <figure class="diagram">
     <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/comparison.en.dark.svg' | relative_url }}" alt="Comparison: a key on the CA server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 on Premium or Managed HSM, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
@@ -36,7 +36,7 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   </figure>
 </section>
 
-<section class="section">
+<section class="section" id="how-it-works">
   <h2>⚙️ How it works</h2>
   <figure class="diagram">
     <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/architecture.en.dark.svg' | relative_url }}" alt="How it works: AD CS calls Windows CNG (ncrypt.dll), which calls the SECOTRON Azure Key Vault KSP. The KSP gets a token from the VM's managed identity and sends only the digest to Azure Key Vault (Standard, Premium or Managed HSM), which returns the signature. The private key never leaves Key Vault." width="1122" height="602" loading="lazy" decoding="async" />
@@ -44,48 +44,101 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   </figure>
   <div class="service-grid">
     <article class="service-card">
-      <span class="ic">🪪</span>
-      <h3>No secrets on the CA</h3>
-      <p>Authenticates with the server's Azure managed identity. Nothing to store, rotate or leak on the CA server.</p>
-    </article>
-    <article class="service-card">
       <span class="ic">🗝️</span>
-      <h3>Keys stay in Key Vault</h3>
-      <p>Keys are created in Key Vault and referenced by name in a small JSON config. Standard (software keys), Premium and Managed HSM (HSM-backed keys).</p>
+      <h3>Every vault tier</h3>
+      <p>Key Vault Standard (software keys), Premium (HSM keys) and Managed HSM. Keys are created in Key Vault and referenced by name in a small JSON config.</p>
     </article>
     <article class="service-card">
       <span class="ic">✍️</span>
       <h3>RSA and ECDSA</h3>
-      <p>RSA (PKCS#1 with SHA-256/384/512) and ECDSA on P-256, P-384 and P-521.</p>
+      <p>RSA 2048, 3072 and 4096 (PKCS#1 v1.5, SHA-256/384/512) and ECDSA on P-256, P-384 and P-521. Signatures are verified locally with the public key.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🪪</span>
+      <h3>No secrets on the CA</h3>
+      <p>Managed identity is recommended: nothing to store or rotate. A service principal with a certificate or a DPAPI-protected secret works too, but is discouraged.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🌐</span>
+      <h3>Locked-down networks</h3>
+      <p>Private endpoints, firewalled vaults, HTTPS proxies and TLS inspection are supported.</p>
     </article>
     <article class="service-card">
       <span class="ic">📋</span>
       <h3>Diagnosable</h3>
-      <p>Windows Event Log entries with stable event IDs. Optional Application Insights telemetry, off by default.</p>
+      <p>Windows Event Log with stable event IDs, optional Application Insights telemetry (off by default), and Datadog and Azure Monitor samples.</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🏷️</span>
+      <h3>Clear CA names</h3>
+      <p>The key name is the CA name. We use the type-plus-generation scheme public CAs use: <em>SECOTRON Root CA R1</em>, <em>SECOTRON IM SSL CA X1</em>, <em>SECOTRON SSL Interception CA S1</em>.</p>
     </article>
   </div>
 </section>
 
 <section class="section">
-  <h2>🧪 Status</h2>
+  <h2>🛡️ Compliance</h2>
   <p class="lead">
-    Pre-release — not yet recommended for production. Automated tests on Windows
-    Server 2022 (Azure VM) cover:
+    The vault tier sets the assurance level: Standard keeps software keys
+    (FIPS 140 Level 1), Premium uses FIPS 140 Level 3 HSMs, and Managed HSM adds a
+    single-tenant HSM pool under your own security domain. The setup maps to
+    ISO/IEC 27001 (A.8.24 and more), NIS2 Article 21, CIS, CSA CCM, PCI DSS and
+    NIST; publicly trusted TLS CAs (CA/B Forum Baseline Requirements) need Premium
+    or Managed HSM.
+  </p>
+  <figure class="diagram">
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/compliance.en.dark.svg' | relative_url }}" alt="Compliance: Standard (software keys, FIPS 140 Level 1, for lab and low-assurance CAs), Premium (HSM keys, FIPS 140 Level 3, for most root and issuing CAs, about 1 to 5 dollars per key per month) and Managed HSM (single-tenant, your security domain, FIPS 140 Level 3). ISO/IEC 27001, NIS2, CIS Controls and CSA CCM are supported on every tier; NIST is partly supported on Standard; PCI DSS and the CA/B Forum Baseline Requirements need Premium or Managed HSM. Not legal or audit advice." width="1122" height="692" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/compliance.en.light.svg' | relative_url }}" alt="Compliance: Standard (software keys, FIPS 140 Level 1, for lab and low-assurance CAs), Premium (HSM keys, FIPS 140 Level 3, for most root and issuing CAs, about 1 to 5 dollars per key per month) and Managed HSM (single-tenant, your security domain, FIPS 140 Level 3). ISO/IEC 27001, NIS2, CIS Controls and CSA CCM are supported on every tier; NIST is partly supported on Standard; PCI DSS and the CA/B Forum Baseline Requirements need Premium or Managed HSM. Not legal or audit advice." width="1122" height="692" loading="lazy" decoding="async" />
+  </figure>
+  <p>
+    Not legal or audit advice: your auditor decides. The full control-by-control
+    mapping and an audit hardening checklist are in
+    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">COMPLIANCE.md &#8599;</a>.
+  </p>
+</section>
+
+<section class="section">
+  <h2>🧪 Quality &amp; status</h2>
+  <p class="lead">
+    Pre-release — not yet recommended for production. Every release runs the
+    full AD CS suite end to end on real Azure VMs:
   </p>
   <ul class="packages">
+    <li>Standard &amp; Premium vaults</li>
+    <li>RSA, incl. 4096 on HSM</li>
+    <li>ECDSA</li>
     <li>Standalone root CA</li>
-    <li>Software RSA keys</li>
-    <li>HSM-backed RSA keys</li>
-    <li>HSM-backed ECDSA P-256 keys</li>
-    <li>Certificate issuance</li>
-    <li>CRL publication</li>
-    <li>CA service restart</li>
-    <li>CA certificate renewal</li>
+    <li>Issue certificate</li>
+    <li>Publish CRL</li>
+    <li>Restart CA service</li>
+    <li>Renew CA certificate</li>
+    <li>Windows Server 2019 · 2022 · 2025, incl. Core</li>
+    <li>README quick start &amp; troubleshooting commands run verbatim</li>
   </ul>
   <div class="callout">
-    <strong>Not yet tested.</strong> Enterprise and subordinate CAs, OCSP, and
-    other Windows Server versions. Testing on Windows Server 2019 and 2025 is
-    being added. Feedback from testers is very welcome.
+    <strong>Not yet tested.</strong> Enterprise and subordinate CAs, and OCSP
+    responder signing. Feedback from testers is very welcome.
+  </div>
+  <p>
+    Supply chain: every release ships an SBOM and build-provenance attestations
+    (<code>gh attestation verify</code>), and releases are immutable. Install the
+    MSI from GitHub Releases; winget (<code>SECOTRON.AzureKeyVaultKSP</code>) once
+    listed.
+  </p>
+</section>
+
+<section class="section">
+  <h2>📚 Documentation</h2>
+  <p>
+    The story behind it, including the Azure gotcha that hides third-party
+    providers from AD CS setup:
+    <a href="https://thomas.geens.be/azure-key-vault-ksp-for-ad-cs/" target="_blank" rel="noopener">blog post on thomas.geens.be &#8599;</a>.
+  </p>
+  <div class="btn-row">
+    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/README.md" target="_blank" rel="noopener">README &amp; quick start &#8599;</a>
+    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TECHNICAL.md" target="_blank" rel="noopener">Technical reference &#8599;</a>
+    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">Compliance &#8599;</a>
+    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener">Troubleshooting &#8599;</a>
   </div>
 </section>
 
@@ -98,13 +151,14 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     Each release becomes Apache-2.0 after two years.
   </p>
   <p class="lead">
-    Questions? Email <a href="mailto:support@secotron.eu">support@secotron.eu</a>.
-    Want to support the work? Sponsor via
+    If it saves you an HSM pair, please give back a fraction of that via
     <a href="https://github.com/sponsors/thomasgeens" target="_blank" rel="noopener">GitHub Sponsors &#8599;</a>
     or <a href="https://www.buymeacoffee.com/thomas.geens" target="_blank" rel="noopener">Buy Me a Coffee &#8599;</a>.
+    Need an invoice for your sponsorship, or have a question? Email
+    <a href="mailto:support@secotron.eu">support@secotron.eu</a>.
   </p>
   <div class="btn-row">
-    <a class="btn btn-primary" href="https://github.com/secotron/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">Get it on GitHub &#8599;</a>
+    <a class="btn btn-primary" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">Get it on GitHub &#8599;</a>
     <a class="btn btn-ghost" href="{{ '/contact/' | relative_url }}">Talk to us about your PKI</a>
   </div>
 </section>
