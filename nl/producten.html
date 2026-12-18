@@ -1,0 +1,62 @@
+---
+layout: default
+lang: nl
+permalink: /nl/producten/
+alt: /products/
+title: "Producten"
+description: "Kleine, gerichte securityproducten van SECOTRON, gebouwd naast het consultancywerk — te beginnen met SECOTRON Azure Key Vault KSP voor AD CS."
+---
+
+<section class="section">
+  <p class="eyebrow">Producten</p>
+  <h1>Gerichte tools uit echte opdrachten.</h1>
+  <p class="lead">
+    Naast zijn diensten bouwt SECOTRON kleine, gerichte securityproducten: tools
+    die één probleem oplossen dat we in projecten steeds weer tegenkwamen,
+    gebouwd met dezelfde lat als ons consultancywerk.
+  </p>
+
+  <div class="product-grid">
+    <article class="product-card" aria-labelledby="product-akv-ksp">
+      <a class="product-thumb" href="{{ '/nl/producten/azure-key-vault-ksp/' | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/architecture.nl.dark.svg' | relative_url }}" alt="" width="1122" height="602" loading="lazy" decoding="async" />
+        <img class="diagram-light" src="{{ '/assets/img/akv-ksp/architecture.nl.light.svg' | relative_url }}" alt="" width="1122" height="602" loading="lazy" decoding="async" />
+      </a>
+      <div class="product-body">
+        <div class="product-intro">
+          <ul class="product-badges" aria-label="Productkenmerken">
+            <li>Pre-release</li>
+            <li>Broncode beschikbaar · FSL-1.1-ALv2</li>
+            <li>Windows Server</li>
+            <li>Azure</li>
+          </ul>
+          <h2 id="product-akv-ksp">SECOTRON Azure Key Vault KSP</h2>
+          <p>
+            Bewaar de private sleutels van uw AD CS-CA in Azure Key Vault — Standard,
+            Premium HSM of Managed HSM. Ongeveer $1–$5 per sleutel per maand, in
+            plaats van tienduizenden euro's voor een HSM-paar.
+          </p>
+        </div>
+        <ul class="product-points">
+          <li>Windows CNG Key Storage Provider: AD CS ondertekent via Key Vault; de private sleutel verlaat Key Vault nooit</li>
+          <li>RSA 2048–4096 en ECDSA P-256, P-384 en P-521</li>
+          <li>Managed identity: geen geheimen op de CA-server</li>
+          <li>Private endpoints, afgeschermde vaults, proxy's en TLS-inspectie</li>
+          <li>End-to-end getest op Windows Server 2019, 2022 en 2025</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ '/nl/producten/azure-key-vault-ksp/' | relative_url }}">Meer info</a>
+          <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="callout">
+    <strong>Iets gelijkaardigs nodig?</strong> De meeste van onze producten
+    begonnen als een probleem bij een klant. Zoekt u tooling rond PKI, Azure of
+    security-automatisering? <a href="{{ '/nl/contact/' | relative_url }}">Laten we praten</a>.
+  </div>
+</section>
