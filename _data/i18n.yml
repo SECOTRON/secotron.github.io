@@ -3,6 +3,7 @@
 en:
   nav_home: "Home"
   nav_services: "Services"
+  nav_products: "Products"
   nav_about: "About"
   nav_support: "Support"
   nav_contact: "Contact"
@@ -17,6 +18,7 @@ en:
   skip_link: "Skip to content"
   url_home: "/"
   url_services: "/services/"
+  url_products: "/products/"
   url_about: "/about/"
   url_support: "/support/"
   url_contact: "/contact/"
@@ -24,6 +26,7 @@ en:
 nl:
   nav_home: "Home"
   nav_services: "Diensten"
+  nav_products: "Producten"
   nav_about: "Over"
   nav_support: "Support"
   nav_contact: "Contact"
@@ -38,6 +41,7 @@ nl:
   skip_link: "Naar inhoud"
   url_home: "/nl/"
   url_services: "/nl/diensten/"
+  url_products: "/nl/producten/"
   url_about: "/nl/over/"
   url_support: "/nl/ondersteuning/"
   url_contact: "/nl/contact/"

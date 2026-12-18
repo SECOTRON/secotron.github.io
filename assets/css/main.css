@@ -345,6 +345,15 @@ body:not(.is-home) .nav-logo .brand-name {
 .nav-links a:hover {
   color: var(--accent);
 }
+.nav-links > li > a {
+  white-space: nowrap;
+}
+/* Tighter spacing between the mobile breakpoint and full width, so all items fit on one line. */
+@media (min-width: 769px) and (max-width: 1240px) {
+  .nav-links {
+    gap: 1.25rem;
+  }
+}
 
 /* Hamburger toggle — hidden on desktop, shown on mobile. */
 .nav-toggle {
@@ -2675,6 +2684,215 @@ body.theme-light .diagram .diagram-dark {
 }
 body.theme-light .diagram .diagram-light {
   display: block;
+}
+
+/* Homepage announcement banner (data: _data/announcement.yml) */
+.announcement {
+  max-width: 1080px;
+  margin: 0 auto 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem 0.7rem 1.1rem;
+  border: 1px solid var(--brand-gold);
+  border-left-width: 4px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  background-image: linear-gradient(90deg, var(--brand-gold-soft), transparent 70%);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  color: var(--text-primary);
+}
+html.announcement-dismissed .announcement {
+  display: none;
+}
+.announcement-body {
+  flex: 1;
+  margin: 0;
+  line-height: 1.5;
+}
+.announcement-label {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--brand-gold);
+  color: #1a1205;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+.announcement-text {
+  margin-right: 0.4rem;
+}
+.main-content .announcement a.announcement-link {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.announcement-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.announcement-close[data-pending] {
+  visibility: hidden;
+}
+.announcement-close svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.announcement-close:hover {
+  background: var(--brand-gold-soft);
+  color: var(--text-primary);
+}
+.announcement-close:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
+}
+#page-root:focus {
+  outline: none;
+}
+@media (max-width: 640px) {
+  .announcement {
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+  .product-body {
+    padding: 1.3rem 1.2rem 1.4rem;
+  }
+}
+
+/* Products page: product cards (grid ready for more products) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.6rem;
+  margin-top: 2rem;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color, rgba(127, 127, 127, 0.18));
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-gold);
+}
+.product-thumb {
+  display: block;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color, rgba(127, 127, 127, 0.18));
+}
+.product-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.product-thumb .diagram-light {
+  display: none;
+}
+body.theme-light .product-thumb .diagram-dark {
+  display: none;
+}
+body.theme-light .product-thumb .diagram-light {
+  display: block;
+}
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.6rem 1.8rem 1.8rem;
+}
+.product-body h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+.product-body .btn-row {
+  margin-top: auto;
+  padding-top: 1.4rem;
+}
+.product-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.product-badges li {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand-gold-soft);
+  color: var(--brand-gold);
+}
+body.theme-light .product-badges li {
+  color: #7a5a12;
+}
+.product-points {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.product-points li + li {
+  margin-top: 0.3rem;
+}
+/* A lone product: full-width showcase diagram, then pitch and key points side by side. */
+@media (min-width: 900px) {
+  .product-grid > .product-card:only-child .product-thumb {
+    padding: 1.6rem 1.6rem 0;
+    background: transparent;
+    border-bottom: 0;
+  }
+  .product-grid > .product-card:only-child .product-thumb img {
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .product-grid > .product-card:only-child .product-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "intro points"
+      "actions points";
+    column-gap: 2.4rem;
+  }
+  .product-grid > .product-card:only-child .product-intro {
+    grid-area: intro;
+  }
+  .product-grid > .product-card:only-child .product-points {
+    grid-area: points;
+    align-self: center;
+  }
+  .product-grid > .product-card:only-child .btn-row {
+    grid-area: actions;
+    align-self: end;
+  }
 }
 
 /* Contact form */

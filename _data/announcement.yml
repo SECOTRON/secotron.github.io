@@ -1,0 +1,21 @@
+# Homepage announcement banner (EN + NL home only).
+# - Set `enabled: false` to hide it everywhere.
+# - Give every new announcement a new `id`: a visitor's dismissal is stored in
+#   localStorage under that id, so a new id makes the banner reappear for everyone.
+# - `url` is site-relative (passed through relative_url).
+enabled: true
+id: "2026-12-akv-ksp"
+en:
+  label: "New"
+  text: "SECOTRON Azure Key Vault KSP — keep your AD CS CA keys in Azure Key Vault."
+  link_text: "Learn more"
+  url: "/products/azure-key-vault-ksp/"
+  region_label: "Announcement"
+  dismiss_label: "Dismiss announcement"
+nl:
+  label: "Nieuw"
+  text: "SECOTRON Azure Key Vault KSP — bewaar de sleutels van uw AD CS-CA in Azure Key Vault."
+  link_text: "Meer info"
+  url: "/nl/producten/azure-key-vault-ksp/"
+  region_label: "Aankondiging"
+  dismiss_label: "Aankondiging sluiten"

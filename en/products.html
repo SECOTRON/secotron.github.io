@@ -1,0 +1,62 @@
+---
+layout: default
+lang: en
+permalink: /products/
+alt: /nl/producten/
+title: "Products"
+description: "Small, focused security products from SECOTRON, built alongside its consultancy work — starting with SECOTRON Azure Key Vault KSP for AD CS."
+---
+
+<section class="section">
+  <p class="eyebrow">Products</p>
+  <h1>Focused tools from real engagements.</h1>
+  <p class="lead">
+    Next to its services, SECOTRON builds small, focused security products: tools
+    that solve one problem we kept running into on projects, built to the same
+    standard we hold our consultancy work to.
+  </p>
+
+  <div class="product-grid">
+    <article class="product-card" aria-labelledby="product-akv-ksp">
+      <a class="product-thumb" href="{{ '/products/azure-key-vault-ksp/' | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/architecture.en.dark.svg' | relative_url }}" alt="" width="1122" height="602" loading="lazy" decoding="async" />
+        <img class="diagram-light" src="{{ '/assets/img/akv-ksp/architecture.en.light.svg' | relative_url }}" alt="" width="1122" height="602" loading="lazy" decoding="async" />
+      </a>
+      <div class="product-body">
+        <div class="product-intro">
+          <ul class="product-badges" aria-label="Product facts">
+            <li>Pre-release</li>
+            <li>Source available · FSL-1.1-ALv2</li>
+            <li>Windows Server</li>
+            <li>Azure</li>
+          </ul>
+          <h2 id="product-akv-ksp">SECOTRON Azure Key Vault KSP</h2>
+          <p>
+            Keep your AD CS CA private keys in Azure Key Vault — Standard, Premium
+            HSM or Managed HSM. About $1–$5 per key per month, instead of tens of
+            thousands of euros for an HSM pair.
+          </p>
+        </div>
+        <ul class="product-points">
+          <li>Windows CNG Key Storage Provider: AD CS signs through Key Vault; the private key never leaves it</li>
+          <li>RSA 2048–4096 and ECDSA P-256, P-384 and P-521</li>
+          <li>Managed identity: no secrets on the CA server</li>
+          <li>Private endpoints, firewalled vaults, proxies and TLS inspection</li>
+          <li>Tested end to end on Windows Server 2019, 2022 and 2025</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ '/products/azure-key-vault-ksp/' | relative_url }}">Learn more</a>
+          <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="callout">
+    <strong>Need something similar?</strong> Most of our products started as a
+    customer problem. If you need tooling around PKI, Azure or security
+    automation, <a href="{{ '/contact/' | relative_url }}">let's talk</a>.
+  </div>
+</section>

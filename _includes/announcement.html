@@ -1,0 +1,20 @@
+{%- comment -%}
+  Homepage announcement banner, driven by _data/announcement.yml.
+  Rendered server-side (no layout shift on first visit); a visitor who dismissed
+  this `id` gets html.announcement-dismissed from the inline head script, which
+  hides it before first paint. Dismiss logic: assets/js/announcement.js.
+{%- endcomment -%}
+{%- assign a = site.data.announcement -%}
+{%- assign at = a[include.lang] -%}
+{%- if a.enabled and at -%}
+<aside class="announcement" id="announcement" data-announcement-id="{{ a.id | escape }}" aria-label="{{ at.region_label | escape }}">
+  <p class="announcement-body">
+    <span class="announcement-label">{{ at.label | escape }}</span>
+    <span class="announcement-text">{{ at.text | escape }}</span>
+    <a class="announcement-link" href="{{ at.url | relative_url }}">{{ at.link_text | escape }}&nbsp;<span aria-hidden="true">&rarr;</span></a>
+  </p>
+  <button type="button" class="announcement-close" aria-label="{{ at.dismiss_label | escape }}" title="{{ at.dismiss_label | escape }}" data-pending>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+  </button>
+</aside>
+{%- endif -%}

@@ -26,6 +26,16 @@
     <meta name="twitter:card" content="summary" />
 
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+    {%- if page.home and site.data.announcement.enabled %}
+    <!-- Hide an announcement this visitor already dismissed before first paint (no flash). -->
+    <script>
+      try {
+        if (localStorage.getItem("announcementDismissed") === {{ site.data.announcement.id | jsonify }}) {
+          document.documentElement.classList.add("announcement-dismissed");
+        }
+      } catch (e) {}
+    </script>
+    {%- endif %}
     <!-- Locale auto-switch: browser-language detection (home only), with a branded
          splash instead of a flash. Respects an explicit EN/NL choice (localStorage). -->
     <script>
@@ -122,6 +132,7 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="{{ t.url_home | relative_url }}">{{ t.nav_home }}</a></li>
           <li><a href="{{ t.url_services | relative_url }}">{{ t.nav_services }}</a></li>
+          <li><a href="{{ t.url_products | relative_url }}">{{ t.nav_products }}</a></li>
           <li><a href="{{ t.url_about | relative_url }}">{{ t.nav_about }}</a></li>
           <li><a href="{{ t.url_support | relative_url }}">{{ t.nav_support }}</a></li>
           <li><a href="{{ t.url_contact | relative_url }}">{{ t.nav_contact }}</a></li>
@@ -159,7 +170,7 @@
     </nav>
 
     <main class="main-content">
-      <div id="page-root">{{ content }}</div>
+      <div id="page-root">{% if page.home %}{% include announcement.html lang=lang %}{% endif %}{{ content }}</div>
     </main>
 
     <footer class="main-footer">
@@ -175,6 +186,7 @@
         <div>
           <h4>{{ t.footer_services }}</h4>
           <a href="{{ t.url_services | relative_url }}">{{ t.nav_services }}</a>
+          <a href="{{ t.url_products | relative_url }}">{{ t.nav_products }}</a>
           <a href="{{ t.url_about | relative_url }}">{{ t.nav_about }}</a>
           <a href="{{ t.url_support | relative_url }}">{{ t.nav_support }}</a>
           <a href="{{ t.url_contact | relative_url }}">{{ t.nav_contact }}</a>
@@ -196,5 +208,8 @@
     <script src="{{ '/assets/js/nav.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/page-transition.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/roar.js' | relative_url }}" defer></script>
+    {%- if page.home and site.data.announcement.enabled %}
+    <script src="{{ '/assets/js/announcement.js' | relative_url }}" defer></script>
+    {%- endif %}
   </body>
 </html>
