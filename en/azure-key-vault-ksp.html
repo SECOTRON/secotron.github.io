@@ -154,9 +154,10 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   </div>
   <p>
     Supply chain: every release ships an SBOM and build-provenance attestations
-    (<code>gh attestation verify</code>), and releases are immutable. The MSI is
-    not Authenticode-signed yet: verify it against <code>SHA256SUMS</code> and its
-    attestation. The C runtime
+    (<code>gh attestation verify</code>), and releases are immutable. From v0.1.1 the
+    MSI, the provider DLL and the tool are Authenticode-signed by SECOTRON
+    (Microsoft Artifact Signing, timestamped); you can still check every file
+    against <code>SHA256SUMS</code> and its attestation. The C runtime
     is linked statically, so no Visual C++ redistributable is needed. Install the
     MSI from <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>; winget (<code>SECOTRON.AzureKeyVaultKSP</code>) once
     listed.
