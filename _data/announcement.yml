@@ -4,17 +4,17 @@
 #   localStorage under that id, so a new id makes the banner reappear for everyone.
 # - `url` is site-relative (passed through relative_url).
 enabled: true
-id: "2026-12-akv-ksp-0-2-0"
+id: "2026-12-akv-ksp-0-2-1"
 en:
   label: "New"
-  text: "Azure Key Vault KSP v0.2.0 — DNSSEC keys created in Key Vault, and RSA decryption."
+  text: "Azure Key Vault KSP v0.2.1 — DNSSEC keys created in Key Vault, RSA decryption and fixes."
   link_text: "Learn more"
   url: "/products/azure-key-vault-ksp/"
   region_label: "Announcement"
   dismiss_label: "Dismiss announcement"
 nl:
   label: "Nieuw"
-  text: "Azure Key Vault KSP v0.2.0 — DNSSEC-sleutels aangemaakt in Key Vault, en ontsleutelen met RSA."
+  text: "Azure Key Vault KSP v0.2.1 — DNSSEC-sleutels aangemaakt in Key Vault, ontsleutelen met RSA en fixes."
   link_text: "Meer info"
   url: "/nl/producten/azure-key-vault-ksp/"
   region_label: "Aankondiging"
