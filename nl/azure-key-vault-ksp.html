@@ -8,7 +8,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
 ---
 
 <section class="section">
-  <p class="eyebrow">Product · Pre-release · v0.2.0</p>
+  <p class="eyebrow">Product · Pre-release · v0.2.1</p>
   <h1>Uw CA-sleutel, veilig in Azure Key Vault.</h1>
   <p class="lead">
     SECOTRON Azure Key Vault KSP is een Windows CNG Key Storage Provider waarmee
@@ -71,7 +71,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     <article class="service-card">
       <span class="ic">🧬</span>
       <h3>Nieuw: sleutels op aanvraag</h3>
-      <p>Software die zelf sleutels genereert, zoals de DNS-server van Windows voor zijn DNSSEC-sleutel (KSK), krijgt ze aangemaakt in een Key Vault die alleen daarvoor dient: per proces in te schakelen, alleen ondertekenen en verifiëren, nooit exporteerbaar, met een eigen rol zonder purge. DNSSEC doorstaat de labtest. <a href="https://docs.secotron.eu/ksp/setups/dnssec-ksk/" target="_blank" rel="noopener">Hoe &#8599;</a> (Engels)</p>
+      <p>Software die zelf sleutels genereert, zoals de DNS-server van Windows voor zijn DNSSEC-sleutel (KSK), krijgt ze aangemaakt in een Key Vault die alleen daarvoor dient: per proces in te schakelen, alleen ondertekenen tenzij ontsleutelen gevraagd wordt, nooit exporteerbaar, met een eigen rol zonder purge. DNSSEC doorstaat de labtest. <a href="https://docs.secotron.eu/ksp/setups/dnssec-ksk/" target="_blank" rel="noopener">Hoe &#8599;</a> (Engels)</p>
     </article>
     <article class="service-card">
       <span class="ic">🔓</span>
@@ -151,6 +151,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     <li>Certificaat uitgeven · CRL publiceren · herstarten</li>
     <li>CA-certificaat vernieuwen: dezelfde en een nieuwe sleutel</li>
     <li>MSI installeren, upgraden en verwijderen</li>
+    <li>Sleutel aangemaakt in Key Vault, dan ondertekenen, RSA-ontsleutelen en verwijderen via CNG</li>
     <li>Windows Server 2019, 2022 en 2025 (Desktop en Core): alle zes getest in de CI-testmatrix</li>
     <li>Commando's uit quick start en troubleshooting letterlijk uitgevoerd</li>
   </ul>
@@ -168,7 +169,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     service principals on-premises, private endpoints en proxy's, RSA 3072 en
     ECDSA P-384 / P-521, andere Windows Server-versies, AD CS in een cluster,
     enterprise-CA en OCSP in een productieforest, vernieuwen met een nieuwe
-    HSM-sleutel, DNSSEC in echte zones, toepassingen die ontsleutelen (S/MIME,
+    HSM-sleutel, DNSSEC in echte zones, sleutels aanmaken voor certreq en code signing, toepassingen die ontsleutelen (S/MIME,
     CMS) en hoge ondertekeningsvolumes. Kunt u er één uitproberen, al is
     het in een lab? <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">Laat ons weten hoe het ging &#8599;</a> (Engels)
   </div>
