@@ -4,17 +4,20 @@ lang: nl
 permalink: /nl/producten/azure-key-vault-ksp/
 alt: /products/azure-key-vault-ksp/
 title: "Azure Key Vault KSP"
-description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provider waarmee AD CS de private sleutel van de CA in Azure Key Vault bewaart (Standard of Premium HSM). Pre-release, broncode beschikbaar op GitHub."
+description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provider waarmee AD CS de private sleutel van de CA in Azure Key Vault bewaart (Standard of Premium HSM), en ondertekent voor OCSP, AD FS en DNSSEC. Pre-release, broncode beschikbaar op GitHub."
 ---
 
 <section class="section">
-  <p class="eyebrow">Product · Pre-release</p>
+  <p class="eyebrow">Product · Pre-release · v0.2.0</p>
   <h1>Uw CA-sleutel, veilig in Azure Key Vault.</h1>
   <p class="lead">
     SECOTRON Azure Key Vault KSP is een Windows CNG Key Storage Provider waarmee
     Active Directory Certificate Services (AD CS) de private sleutel van de CA in
     Azure Key Vault bewaart. Elke handtekening is een <code>sign</code>-aanroep
-    naar Key Vault — de private sleutel verlaat Key Vault nooit.
+    naar Key Vault — de private sleutel verlaat Key Vault nooit. Dezelfde provider
+    ondertekent ook voor een Online Responder, AD FS en een DNSSEC-sleutel
+    (KSK). Sinds v0.2.0 maakt hij sleutels aan in Key Vault voor software die
+    zelf sleutels genereert, en ontsleutelt hij met RSA-sleutels.
   </p>
   <div class="btn-row">
     <a class="btn btn-primary" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">Downloaden &#8599;</a>
@@ -48,22 +51,32 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     <article class="service-card">
       <span class="ic">🗝️</span>
       <h3>Standard- en Premium-vaults</h3>
-      <p>Key Vault Standard (softwaresleutels) en Premium (HSM-sleutels), allebei getest. U maakt de sleutels aan in Key Vault en verwijst ernaar bij naam in een kleine JSON-configuratie. Managed HSM: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers gezocht</a>.</p>
+      <p>Key Vault Standard (softwaresleutels) en Premium (HSM-sleutels), allebei getest. U maakt de sleutels aan in Key Vault en verwijst ernaar bij naam in een kleine JSON-configuratie. Managed HSM: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers gezocht</a>.</p>
     </article>
     <article class="service-card">
       <span class="ic">✍️</span>
       <h3>RSA en ECDSA</h3>
-      <p>RSA 2048 en 4096 (PKCS#1 v1.5, SHA-256/384/512) en ECDSA P-256, getest met software- en HSM-sleutels. Handtekeningen worden lokaal gecontroleerd. RSA 3072, P-384 en P-521: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers gezocht</a>.</p>
+      <p>RSA 2048 en 4096 (PKCS#1 v1.5, SHA-256/384/512) en ECDSA P-256, getest met software- en HSM-sleutels. Handtekeningen worden lokaal gecontroleerd. RSA 3072, P-384 en P-521: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers gezocht</a>.</p>
     </article>
     <article class="service-card">
       <span class="ic">🪪</span>
       <h3>Geen geheimen op de CA</h3>
-      <p>Aanbevolen en getest: de managed identity van de Azure-VM, dus niets om te bewaren of te roteren. Nieuw: servers met Azure Arc (<a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers gezocht</a>). Een service principal werkt ook, maar raden we af.</p>
+      <p>Aanbevolen en getest: de managed identity van de Azure-VM, dus niets om te bewaren of te roteren. Nieuw: servers met Azure Arc (<a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers gezocht</a>). Een service principal werkt ook, maar raden we af.</p>
     </article>
     <article class="service-card">
       <span class="ic">🔁</span>
       <h3>CA vernieuwen: zelfde of nieuwe sleutel</h3>
       <p>Vernieuw het CA-certificaat met dezelfde sleutel, of met een nieuwe sleutel die u eerst in Key Vault aanmaakt: AD CS neemt die over tijdens de vernieuwing. Allebei getest (nieuwe sleutel: met softwaresleutels).</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🧬</span>
+      <h3>Nieuw: sleutels op aanvraag</h3>
+      <p>Software die zelf sleutels genereert, zoals de DNS-server van Windows voor zijn DNSSEC-sleutel (KSK), krijgt ze aangemaakt in een Key Vault die alleen daarvoor dient: per proces in te schakelen, alleen ondertekenen en verifiëren, nooit exporteerbaar, met een eigen rol zonder purge. DNSSEC doorstaat de labtest. <a href="https://docs.secotron.eu/ksp/setups/dnssec-ksk/" target="_blank" rel="noopener">Hoe &#8599;</a> (Engels)</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🔓</span>
+      <h3>Nieuw: ontsleutelen met RSA</h3>
+      <p>RSA-sleutels ontsleutelen via Key Vault (OAEP-SHA256, OAEP-SHA1, PKCS#1 v1.5) als de sleutel en de rol van de identiteit dat toelaten; geef AD CS een rol die alleen mag ondertekenen. Doorstaat de labtest. Key agreement (ECDH) biedt Key Vault niet aan.</p>
     </article>
     <article class="service-card">
       <span class="ic">📋</span>
@@ -84,7 +97,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     De Key Vault-tier bepaalt het beveiligingsniveau: Standard bewaart
     softwaresleutels (FIPS 140 Level 1), Premium gebruikt HSM's die volgens
     Microsoft FIPS 140-3 Level 3 halen, en Managed HSM voegt daar een HSM-pool
-    voor u alleen aan toe, met uw eigen security domain (met deze provider: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers gezocht</a>). De opzet sluit aan op
+    voor u alleen aan toe, met uw eigen security domain (met deze provider: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers gezocht</a>). De opzet sluit aan op
     ISO/IEC 27001 (onder meer A.8.24), NIS2 artikel 21, CIS, CSA CCM, NIST en,
     als de CA-sleutel binnen de scope valt, PCI DSS v4.0.1. Managed HSM kan
     geschikt zijn voor een publiek vertrouwde uitgevende CA (CA/B Forum Baseline
@@ -97,7 +110,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
   <p>
     Geen juridisch of auditadvies: uw auditor beslist. De volledige koppeling per
     control en een checklist om uw opzet voor een audit te verstevigen vindt u in
-    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">COMPLIANCE.md &#8599;</a> (Engels).
+    <a href="https://docs.secotron.eu/ksp/security/compliance/" target="_blank" rel="noopener">compliancepagina's &#8599;</a> (Engels).
   </p>
 </section>
 
@@ -118,7 +131,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     de CA-sleutel ondertekenen. Bescherm de CA-VM, de resourcegroep, de identity
     en de vault zoals uw domeincontrollers, beperk de toegang tot IMDS en schakel
     publieke toegang tot de vault uit. Zie het
-    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TECHNICAL.md#-security-model" target="_blank" rel="noopener">beveiligingsmodel &#8599;</a> (Engels).
+    <a href="https://docs.secotron.eu/ksp/security/security-model/" target="_blank" rel="noopener">beveiligingsmodel &#8599;</a> (Engels).
   </div>
 </section>
 
@@ -144,8 +157,10 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
   <p>
     Elk kwartaal, in een lab: een <strong>enterprise-CA</strong> in een testdomein
     met een <strong>Online Responder (OCSP)</strong> waarvan de ondertekeningssleutel
-    ook in Key Vault staat, en een duurtest van 26 uur voor ondertekenen en
-    CRL-publicatie.
+    ook in Key Vault staat, <strong>AD FS</strong>-tokenondertekening, een
+    <strong>DNSSEC-sleutel (KSK)</strong> die de provider in Key Vault aanmaakt,
+    <strong>ontsleutelen met RSA</strong>, en een duurtest van 26 uur voor
+    ondertekenen en CRL-publicatie.
   </p>
   <div class="callout">
     <strong>🧪 Testers gezocht.</strong> Geïmplementeerd, maar nog niet gevalideerd
@@ -153,8 +168,9 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     service principals on-premises, private endpoints en proxy's, RSA 3072 en
     ECDSA P-384 / P-521, andere Windows Server-versies, AD CS in een cluster,
     enterprise-CA en OCSP in een productieforest, vernieuwen met een nieuwe
-    HSM-sleutel en hoge ondertekeningsvolumes. Kunt u er één uitproberen, al is
-    het in een lab? <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">Laat ons weten hoe het ging &#8599;</a> (Engels)
+    HSM-sleutel, DNSSEC in echte zones, toepassingen die ontsleutelen (S/MIME,
+    CMS) en hoge ondertekeningsvolumes. Kunt u er één uitproberen, al is
+    het in een lab? <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">Laat ons weten hoe het ging &#8599;</a> (Engels)
   </div>
   <p>
     Toeleveringsketen: elke release bevat een SBOM en build-provenance-attestaties
@@ -178,11 +194,11 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     <a href="https://thomas.geens.be/snipdumps/2026-12-18-azure-key-vault-ksp-for-ad-cs/" target="_blank" rel="noopener">blogpost op thomas.geens.be &#8599;</a> (Engels).
   </p>
   <div class="btn-row">
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/README.md" target="_blank" rel="noopener">README &amp; quick start &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TECHNICAL.md" target="_blank" rel="noopener">Technische referentie &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">Compliance &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener">Troubleshooting &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">Testers gezocht &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/get-started/quickstart/" target="_blank" rel="noopener">README &amp; quick start &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/" target="_blank" rel="noopener">Documentatie &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/security/compliance/" target="_blank" rel="noopener">Compliance &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/operations/troubleshooting/" target="_blank" rel="noopener">Troubleshooting &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">Testers gezocht &#8599;</a>
   </div>
 </section>
 

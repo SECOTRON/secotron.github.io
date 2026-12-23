@@ -4,17 +4,20 @@ lang: en
 permalink: /products/azure-key-vault-ksp/
 alt: /nl/producten/azure-key-vault-ksp/
 title: "Azure Key Vault KSP"
-description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that lets AD CS keep its CA private key in Azure Key Vault (Standard or Premium HSM). Pre-release, source available on GitHub."
+description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that lets AD CS keep its CA private key in Azure Key Vault (Standard or Premium HSM), and signs for OCSP, AD FS and DNSSEC. Pre-release, source available on GitHub."
 ---
 
 <section class="section">
-  <p class="eyebrow">Product · Pre-release</p>
+  <p class="eyebrow">Product · Pre-release · v0.2.0</p>
   <h1>Your CA key, kept in Azure Key Vault.</h1>
   <p class="lead">
     SECOTRON Azure Key Vault KSP is a Windows CNG Key Storage Provider that lets
     Active Directory Certificate Services (AD CS) keep the CA's private key in
     Azure Key Vault. Every signature is a Key Vault <code>sign</code> call — the
-    private key never leaves Key Vault.
+    private key never leaves Key Vault. The same provider signs for an Online
+    Responder, AD FS and a DNSSEC key signing key, and from v0.2.0 it creates
+    keys in Key Vault for software that generates its own, and decrypts with
+    RSA keys.
   </p>
   <div class="btn-row">
     <a class="btn btn-primary" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">Download &#8599;</a>
@@ -47,22 +50,32 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     <article class="service-card">
       <span class="ic">🗝️</span>
       <h3>Standard and Premium vaults</h3>
-      <p>Key Vault Standard (software keys) and Premium (HSM keys), both tested. Keys are created in Key Vault and referenced by name in a small JSON config. Managed HSM: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers wanted</a>.</p>
+      <p>Key Vault Standard (software keys) and Premium (HSM keys), both tested. Keys are created in Key Vault and referenced by name in a small JSON config. Managed HSM: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>.</p>
     </article>
     <article class="service-card">
       <span class="ic">✍️</span>
       <h3>RSA and ECDSA</h3>
-      <p>RSA 2048 and 4096 (PKCS#1 v1.5, SHA-256/384/512) and ECDSA P-256, tested on software and HSM keys. Signatures are verified locally. RSA 3072, P-384 and P-521: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers wanted</a>.</p>
+      <p>RSA 2048 and 4096 (PKCS#1 v1.5, SHA-256/384/512) and ECDSA P-256, tested on software and HSM keys. Signatures are verified locally. RSA 3072, P-384 and P-521: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>.</p>
     </article>
     <article class="service-card">
       <span class="ic">🪪</span>
       <h3>No secrets on the CA</h3>
-      <p>The Azure VM's managed identity is recommended and tested: nothing to store or rotate. New: Azure Arc-enabled servers (<a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers wanted</a>). A service principal works too, but is discouraged.</p>
+      <p>The Azure VM's managed identity is recommended and tested: nothing to store or rotate. New: Azure Arc-enabled servers (<a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>). A service principal works too, but is discouraged.</p>
     </article>
     <article class="service-card">
       <span class="ic">🔁</span>
       <h3>CA renewal, same or new key</h3>
       <p>Renew the CA certificate with the same key, or with a new key you create in Key Vault first: AD CS adopts it during the renewal. Both are tested (new key: on software keys).</p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🧬</span>
+      <h3>New: keys created on demand</h3>
+      <p>Software that generates its own keys, such as the Windows DNS server's DNSSEC key signing key, gets them created in a Key Vault dedicated to them: opt-in per process, sign and verify only, never exportable, and a custom role without purge. DNSSEC passes the lab test. <a href="https://docs.secotron.eu/ksp/setups/dnssec-ksk/" target="_blank" rel="noopener">How &#8599;</a></p>
+    </article>
+    <article class="service-card">
+      <span class="ic">🔓</span>
+      <h3>New: RSA decryption</h3>
+      <p>RSA keys decrypt through Key Vault (OAEP-SHA256, OAEP-SHA1, PKCS#1 v1.5) when the key and the identity's role allow it; give AD CS a sign-only role. Passes the lab test. Key agreement (ECDH) is not offered by Key Vault.</p>
     </article>
     <article class="service-card">
       <span class="ic">📋</span>
@@ -83,7 +96,7 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     The vault tier sets the assurance level: Standard keeps software keys
     (FIPS 140 Level 1), Premium uses HSMs that Microsoft documents as FIPS 140-3
     Level 3, and Managed HSM adds a single-tenant HSM pool under your own security
-    domain (with this provider: <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">testers wanted</a>). The setup maps to ISO/IEC 27001 (A.8.24 and more), NIS2 Article 21,
+    domain (with this provider: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>). The setup maps to ISO/IEC 27001 (A.8.24 and more), NIS2 Article 21,
     CIS, CSA CCM, NIST and, if the CA key is in scope, PCI DSS v4.0.1. Managed HSM
     may support a publicly trusted issuing CA (CA/B Forum Baseline Requirements):
     confirm with your auditor.
@@ -95,7 +108,7 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   <p>
     Not legal or audit advice: your auditor decides. The full control-by-control
     mapping and an audit hardening checklist are in
-    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">COMPLIANCE.md &#8599;</a>.
+    <a href="https://docs.secotron.eu/ksp/security/compliance/" target="_blank" rel="noopener">compliance pages &#8599;</a>.
   </p>
 </section>
 
@@ -115,7 +128,7 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     server, or Azure roles that can run code on the VM, can sign with the CA key.
     Protect the CA VM, its resource group, its identity and the vault like your
     domain controllers, restrict IMDS and disable public access on the vault. See the
-    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TECHNICAL.md#-security-model" target="_blank" rel="noopener">security model &#8599;</a>.
+    <a href="https://docs.secotron.eu/ksp/security/security-model/" target="_blank" rel="noopener">security model &#8599;</a>.
   </div>
 </section>
 
@@ -141,16 +154,19 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   <p>
     Every quarter, in a lab: an <strong>enterprise CA</strong> in a test domain
     with an <strong>Online Responder (OCSP)</strong> whose signing key is also in
-    Key Vault, and a 26-hour long-running test of signing and CRL publication.
+    Key Vault, <strong>AD FS token signing</strong>, a <strong>DNSSEC key signing
+    key</strong> that the provider creates in Key Vault, <strong>RSA decryption</strong>
+    round trips, and a 26-hour long-running test of signing and CRL publication.
   </p>
   <div class="callout">
     <strong>🧪 Testers wanted.</strong> Implemented, but not yet validated on real
     infrastructure: Azure Arc-enabled servers, Managed HSM, sovereign clouds,
     on-premises service principals, private endpoints and proxies, RSA 3072 and
     ECDSA P-384 / P-521, other Windows Server versions, clustered AD CS,
-    enterprise CA and OCSP in a production forest, new-key renewal on HSM keys
-    and high signing volumes. Can you try one, even in a lab?
-    <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">Tell us how it went &#8599;</a>
+    enterprise CA and OCSP in a production forest, new-key renewal on HSM keys,
+    DNSSEC in real zones, applications that decrypt (S/MIME, CMS) and high
+    signing volumes. Can you try one, even in a lab?
+    <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">Tell us how it went &#8599;</a>
   </div>
   <p>
     Supply chain: every release ships an SBOM and build-provenance attestations
@@ -172,11 +188,11 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     <a href="https://thomas.geens.be/snipdumps/2026-12-18-azure-key-vault-ksp-for-ad-cs/" target="_blank" rel="noopener">blog post on thomas.geens.be &#8599;</a>.
   </p>
   <div class="btn-row">
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/README.md" target="_blank" rel="noopener">README &amp; quick start &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TECHNICAL.md" target="_blank" rel="noopener">Technical reference &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/COMPLIANCE.md" target="_blank" rel="noopener">Compliance &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener">Troubleshooting &#8599;</a>
-    <a class="btn btn-ghost" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/blob/main/docs/TESTERS-WANTED.md" target="_blank" rel="noopener">Testers wanted &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/get-started/quickstart/" target="_blank" rel="noopener">README &amp; quick start &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/" target="_blank" rel="noopener">Documentation &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/security/compliance/" target="_blank" rel="noopener">Compliance &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/operations/troubleshooting/" target="_blank" rel="noopener">Troubleshooting &#8599;</a>
+    <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">Testers wanted &#8599;</a>
   </div>
 </section>
 
