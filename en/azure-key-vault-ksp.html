@@ -4,21 +4,25 @@ lang: en
 permalink: /products/azure-key-vault-ksp/
 alt: /nl/producten/azure-key-vault-ksp/
 title: "Azure Key Vault KSP"
-description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that lets AD CS keep its CA private key in Azure Key Vault (Standard or Premium HSM), and signs for OCSP, AD FS and DNSSEC. Pre-release, source available on GitHub."
+description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provider that keeps private keys in Azure Key Vault (Standard or Premium HSM): AD CS certificate authorities, OCSP, AD FS and DNSSEC. Pre-release, source available on GitHub."
 ---
 
 <section class="section">
   <p class="eyebrow">Product · Pre-release · v0.3.0</p>
-  <h1>Your CA key, kept in Azure Key Vault.</h1>
+  <h1>Your Windows keys, kept in Azure Key Vault.</h1>
   <p class="lead">
-    SECOTRON Azure Key Vault KSP is a Windows CNG Key Storage Provider that lets
-    Active Directory Certificate Services (AD CS) keep the CA's private key in
-    Azure Key Vault. Every signature is a Key Vault <code>sign</code> call — the
-    private key never leaves Key Vault. The same provider signs for an Online
-    Responder, AD FS and a DNSSEC key signing key, and from v0.2.0 it creates
-    keys in Key Vault for software that generates its own, and decrypts with
-    RSA keys.
+    SECOTRON Azure Key Vault KSP is a Windows CNG Key Storage Provider whose
+    private keys live in Azure Key Vault. Windows software keeps using CNG as
+    usual; every signature is a Key Vault <code>sign</code> call, and the
+    private key never leaves Key Vault.
   </p>
+  <ul class="product-badges" aria-label="What it signs for">
+    <li>AD CS certificate authorities</li>
+    <li>Online Responder (OCSP)</li>
+    <li>AD FS token signing</li>
+    <li>DNSSEC key signing key</li>
+    <li>RSA decryption</li>
+  </ul>
   <div class="btn-row">
     <a class="btn btn-primary" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">Download &#8599;</a>
     <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/get-started/quickstart/" target="_blank" rel="noopener">Quick start &#8599;</a>
@@ -30,14 +34,15 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
 <section class="section section-tight">
   <h2>🔐 Why</h2>
   <p class="lead">
-    Protecting a CA key usually means buying and running an HSM pair: tens of
-    thousands of euros plus support. With this provider an Azure-hosted CA uses
-    Key Vault instead — an HSM-backed key on Key Vault Premium costs about
+    Protecting a server's private key, such as a CA, OCSP or AD FS signing key,
+    usually means buying and running an HSM pair: tens of thousands of euros
+    plus support. With this provider an Azure-hosted server uses Key Vault
+    instead — an HSM-backed key on Key Vault Premium costs about
     $1–$5 per key per month — with Azure RBAC, Azure logging and no key export.
   </p>
   <figure class="diagram">
-    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/comparison.en.dark.svg' | relative_url }}" alt="Comparison: a key on the CA server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 with Premium HSM keys, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
-    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/comparison.en.light.svg' | relative_url }}" alt="Comparison: a key on the CA server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 with Premium HSM keys, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/comparison.en.dark.svg' | relative_url }}" alt="Comparison: a key on the server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 with Premium HSM keys, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/comparison.en.light.svg' | relative_url }}" alt="Comparison: a key on the server can be copied and has no hardware protection; a network HSM appliance protects the key but costs tens of thousands of euros plus support; Key Vault with the SECOTRON KSP keeps the key in Key Vault, offers FIPS 140 Level 3 with Premium HSM keys, for about 1 to 5 dollars per key per month." width="1122" height="574" loading="lazy" decoding="async" />
   </figure>
 </section>
 
@@ -60,7 +65,7 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     </article>
     <article class="service-card">
       <span class="ic">🪪</span>
-      <h3>No secrets on the CA</h3>
+      <h3>No secrets on the server</h3>
       <p>The Azure VM's managed identity is recommended and tested: nothing to store or rotate. New: Azure Arc-enabled servers (<a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>). A service principal works too, but is discouraged.</p>
     </article>
     <article class="service-card">
@@ -84,9 +89,9 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
       <p>Windows Event Log with stable event IDs, optional Application Insights telemetry (off by default), and Datadog and Azure Monitor samples.</p>
     </article>
     <article class="service-card">
-      <span class="ic">🏷️</span>
-      <h3>Clear CA names</h3>
-      <p>The key name is the CA name. We use the type-plus-generation scheme public CAs use: <em>SECOTRON Root CA R1</em>, <em>SECOTRON IM SSL CA X1</em>, <em>SECOTRON SSL Interception CA S1</em>.</p>
+      <span class="ic">🧭</span>
+      <h3>New: guided setup</h3>
+      <p><code>configure</code> tests the token, the key and a signature against Key Vault before it writes the config. Unattended via VM user data or MSI properties; <code>--migrate</code> updates older configs. <a href="https://docs.secotron.eu/ksp/get-started/unattended/" target="_blank" rel="noopener">How &#8599;</a></p>
     </article>
   </div>
 </section>
@@ -98,13 +103,13 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     (FIPS 140 Level 1), Premium uses HSMs that Microsoft documents as FIPS 140-3
     Level 3, and Managed HSM adds a single-tenant HSM pool under your own security
     domain (with this provider: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>). The setup maps to ISO/IEC 27001 (A.8.24 and more), NIS2 Article 21,
-    CIS, CSA CCM, NIST and, if the CA key is in scope, PCI DSS v4.0.1. Managed HSM
+    CIS, CSA CCM, NIST and, if the key is in scope, PCI DSS v4.0.1. Managed HSM
     may support a publicly trusted issuing CA (CA/B Forum Baseline Requirements):
     confirm with your auditor.
   </p>
   <figure class="diagram">
-    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/compliance.en.dark.svg' | relative_url }}" alt="Compliance: Standard (software keys, FIPS 140 Level 1, for lab and low-assurance CAs), Premium (HSM keys, FIPS 140-3 Level 3, for most root and issuing CAs, about 1 to 5 dollars per key per month) and Managed HSM (single-tenant, your security domain, FIPS 140-3 Level 3; with this provider: testers wanted). ISO/IEC 27001, NIS2, CIS Controls and CSA CCM are supported on every tier; NIST is partly supported on Standard; PCI DSS v4.0.1 (if the CA key is in scope) needs Premium or Managed HSM; for the CA/B Forum Baseline Requirements Premium or Managed HSM is only a partial answer: confirm with your auditor. Not legal or audit advice." width="1122" height="692" loading="lazy" decoding="async" />
-    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/compliance.en.light.svg' | relative_url }}" alt="Compliance: Standard (software keys, FIPS 140 Level 1, for lab and low-assurance CAs), Premium (HSM keys, FIPS 140-3 Level 3, for most root and issuing CAs, about 1 to 5 dollars per key per month) and Managed HSM (single-tenant, your security domain, FIPS 140-3 Level 3; with this provider: testers wanted). ISO/IEC 27001, NIS2, CIS Controls and CSA CCM are supported on every tier; NIST is partly supported on Standard; PCI DSS v4.0.1 (if the CA key is in scope) needs Premium or Managed HSM; for the CA/B Forum Baseline Requirements Premium or Managed HSM is only a partial answer: confirm with your auditor. Not legal or audit advice." width="1122" height="692" loading="lazy" decoding="async" />
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/compliance.en.dark.svg' | relative_url }}" alt="Compliance: Standard (software keys, FIPS 140 Level 1, for lab and low-assurance CAs), Premium (HSM keys, FIPS 140-3 Level 3, for most root and issuing CAs, about 1 to 5 dollars per key per month) and Managed HSM (single-tenant, your security domain, FIPS 140-3 Level 3; with this provider: testers wanted). ISO/IEC 27001, NIS2, CIS Controls and CSA CCM are supported on every tier; NIST is partly supported on Standard; PCI DSS v4.0.1 (if the key is in scope) needs Premium or Managed HSM; for the CA/B Forum Baseline Requirements Premium or Managed HSM is only a partial answer: confirm with your auditor. Not legal or audit advice." width="1122" height="692" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/compliance.en.light.svg' | relative_url }}" alt="Compliance: Standard (software keys, FIPS 140 Level 1, for lab and low-assurance CAs), Premium (HSM keys, FIPS 140-3 Level 3, for most root and issuing CAs, about 1 to 5 dollars per key per month) and Managed HSM (single-tenant, your security domain, FIPS 140-3 Level 3; with this provider: testers wanted). ISO/IEC 27001, NIS2, CIS Controls and CSA CCM are supported on every tier; NIST is partly supported on Standard; PCI DSS v4.0.1 (if the key is in scope) needs Premium or Managed HSM; for the CA/B Forum Baseline Requirements Premium or Managed HSM is only a partial answer: confirm with your auditor. Not legal or audit advice." width="1122" height="692" loading="lazy" decoding="async" />
   </figure>
   <p>
     Not legal or audit advice: your auditor decides. The full control-by-control
@@ -119,15 +124,15 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     Hardened after an independent security review:
   </p>
   <ul class="product-points">
-    <li><strong>Caller restriction:</strong> only SYSTEM, elevated administrators and callers you allow can use a CA key.</li>
+    <li><strong>Caller restriction:</strong> only SYSTEM, elevated administrators and callers you allow can use a key.</li>
     <li><strong>Locked configuration:</strong> the installer creates the configuration folder for SYSTEM and administrators only, and the provider refuses a configuration anyone else could change.</li>
     <li><strong>No secrets in files:</strong> managed identity recommended; a service principal secret lives in LSA private data.</li>
     <li><strong>Strict allowlists:</strong> tokens only go to Key Vault, Managed HSM and Entra ID hosts of the Azure clouds; every operation has a deadline and signatures are checked locally.</li>
   </ul>
   <div class="callout">
-    <strong>Treat the CA server as Tier 0.</strong> Code that runs on the CA
-    server, or Azure roles that can run code on the VM, can sign with the CA key.
-    Protect the CA VM, its resource group, its identity and the vault like your
+    <strong>Treat the server as Tier 0.</strong> Code that runs on it, or Azure
+    roles that can run code on the VM, can sign with its keys.
+    Protect the VM, its resource group, its identity and the vault like your
     domain controllers, restrict IMDS and disable public access on the vault. See the
     <a href="https://docs.secotron.eu/ksp/security/security-model/" target="_blank" rel="noopener">security model &#8599;</a>.
   </div>
@@ -177,8 +182,9 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     (Microsoft Artifact Signing, timestamped); you can still check every file
     against <code>SHA256SUMS</code> and its attestation. The C runtime
     is linked statically, so no Visual C++ redistributable is needed. Install the
-    MSI from <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>; winget (<code>SECOTRON.AzureKeyVaultKSP</code>) once
-    listed.
+    MSI from <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+    or with <code>choco install secotron-akv-ksp</code>; winget once listed
+    (<a href="https://docs.secotron.eu/ksp/get-started/install/" target="_blank" rel="noopener">install options &#8599;</a>).
   </p>
 </section>
 

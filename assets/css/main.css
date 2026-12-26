@@ -3078,3 +3078,8 @@ html.locale-arrived body {
     animation: none;
   }
 }
+
+/* Product page hero: use-case badges under the lead */
+.section > .product-badges {
+  margin: 0.9rem 0 0.4rem;
+}

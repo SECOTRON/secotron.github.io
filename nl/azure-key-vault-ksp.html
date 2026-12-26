@@ -4,21 +4,25 @@ lang: nl
 permalink: /nl/producten/azure-key-vault-ksp/
 alt: /products/azure-key-vault-ksp/
 title: "Azure Key Vault KSP"
-description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provider waarmee AD CS de private sleutel van de CA in Azure Key Vault bewaart (Standard of Premium HSM), en ondertekent voor OCSP, AD FS en DNSSEC. Pre-release, broncode beschikbaar op GitHub."
+description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provider die private sleutels in Azure Key Vault bewaart (Standard of Premium HSM): AD CS-certificeringsinstanties, OCSP, AD FS en DNSSEC. Pre-release, broncode beschikbaar op GitHub."
 ---
 
 <section class="section">
   <p class="eyebrow">Product · Pre-release · v0.3.0</p>
-  <h1>Uw CA-sleutel, veilig in Azure Key Vault.</h1>
+  <h1>Uw Windows-sleutels, veilig in Azure Key Vault.</h1>
   <p class="lead">
-    SECOTRON Azure Key Vault KSP is een Windows CNG Key Storage Provider waarmee
-    Active Directory Certificate Services (AD CS) de private sleutel van de CA in
-    Azure Key Vault bewaart. Elke handtekening is een <code>sign</code>-aanroep
-    naar Key Vault — de private sleutel verlaat Key Vault nooit. Dezelfde provider
-    ondertekent ook voor een Online Responder, AD FS en een DNSSEC-sleutel
-    (KSK). Sinds v0.2.0 maakt hij sleutels aan in Key Vault voor software die
-    zelf sleutels genereert, en ontsleutelt hij met RSA-sleutels.
+    SECOTRON Azure Key Vault KSP is een Windows CNG Key Storage Provider waarvan
+    de private sleutels in Azure Key Vault staan. Windows-software blijft gewoon
+    CNG gebruiken; elke handtekening is een <code>sign</code>-aanroep naar Key
+    Vault, en de private sleutel verlaat Key Vault nooit.
   </p>
+  <ul class="product-badges" aria-label="Waarvoor hij ondertekent">
+    <li>AD CS-certificeringsinstanties</li>
+    <li>Online Responder (OCSP)</li>
+    <li>AD FS-tokenondertekening</li>
+    <li>DNSSEC-sleutel (KSK)</li>
+    <li>Ontsleutelen met RSA</li>
+  </ul>
   <div class="btn-row">
     <a class="btn btn-primary" href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">Downloaden &#8599;</a>
     <a class="btn btn-ghost" href="https://docs.secotron.eu/ksp/get-started/quickstart/" target="_blank" rel="noopener">Snel aan de slag &#8599;</a>
@@ -30,15 +34,16 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
 <section class="section section-tight">
   <h2>🔐 Waarom</h2>
   <p class="lead">
-    Een CA-sleutel beschermen betekent doorgaans een HSM-paar aankopen en beheren:
-    tienduizenden euro's, plus support. Met deze provider gebruikt een CA in Azure
-    gewoon Key Vault — een HSM-sleutel in Key Vault Premium kost zo'n $1–$5 per
+    De private sleutel van een server beschermen, zoals een CA-, OCSP- of AD
+    FS-sleutel, betekent doorgaans een HSM-paar aankopen en beheren: tienduizenden
+    euro's, plus support. Met deze provider gebruikt een server in Azure gewoon
+    Key Vault — een HSM-sleutel in Key Vault Premium kost zo'n $1–$5 per
     sleutel per maand — met Azure RBAC, logging in Azure en zonder dat de sleutel
     ooit geëxporteerd wordt.
   </p>
   <figure class="diagram">
-    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/comparison.nl.dark.svg' | relative_url }}" alt="Vergelijking: een sleutel op de CA-server is kopieerbaar en heeft geen hardwarebescherming; een netwerk-HSM-appliance beschermt de sleutel maar kost tienduizenden euro plus support; Key Vault met de SECOTRON KSP houdt de sleutel in Key Vault, met FIPS 140 Level 3 via HSM-sleutels in Premium, voor ongeveer 1 tot 5 dollar per sleutel per maand." width="1122" height="574" loading="lazy" decoding="async" />
-    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/comparison.nl.light.svg' | relative_url }}" alt="Vergelijking: een sleutel op de CA-server is kopieerbaar en heeft geen hardwarebescherming; een netwerk-HSM-appliance beschermt de sleutel maar kost tienduizenden euro plus support; Key Vault met de SECOTRON KSP houdt de sleutel in Key Vault, met FIPS 140 Level 3 via HSM-sleutels in Premium, voor ongeveer 1 tot 5 dollar per sleutel per maand." width="1122" height="574" loading="lazy" decoding="async" />
+    <img class="diagram-dark" src="{{ '/assets/img/akv-ksp/comparison.nl.dark.svg' | relative_url }}" alt="Vergelijking: een sleutel op de server is kopieerbaar en heeft geen hardwarebescherming; een netwerk-HSM-appliance beschermt de sleutel maar kost tienduizenden euro plus support; Key Vault met de SECOTRON KSP houdt de sleutel in Key Vault, met FIPS 140 Level 3 via HSM-sleutels in Premium, voor ongeveer 1 tot 5 dollar per sleutel per maand." width="1122" height="574" loading="lazy" decoding="async" />
+    <img class="diagram-light" src="{{ '/assets/img/akv-ksp/comparison.nl.light.svg' | relative_url }}" alt="Vergelijking: een sleutel op de server is kopieerbaar en heeft geen hardwarebescherming; een netwerk-HSM-appliance beschermt de sleutel maar kost tienduizenden euro plus support; Key Vault met de SECOTRON KSP houdt de sleutel in Key Vault, met FIPS 140 Level 3 via HSM-sleutels in Premium, voor ongeveer 1 tot 5 dollar per sleutel per maand." width="1122" height="574" loading="lazy" decoding="async" />
   </figure>
 </section>
 
@@ -61,7 +66,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     </article>
     <article class="service-card">
       <span class="ic">🪪</span>
-      <h3>Geen geheimen op de CA</h3>
+      <h3>Geen geheimen op de server</h3>
       <p>Aanbevolen en getest: de managed identity van de Azure-VM, dus niets om te bewaren of te roteren. Nieuw: servers met Azure Arc (<a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers gezocht</a>). Een service principal werkt ook, maar raden we af.</p>
     </article>
     <article class="service-card">
@@ -85,9 +90,9 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
       <p>Meldingen in het Windows-logboek met vaste event-ID's, optionele telemetrie via Application Insights (standaard uit) en voorbeelden voor Datadog en Azure Monitor.</p>
     </article>
     <article class="service-card">
-      <span class="ic">🏷️</span>
-      <h3>Heldere CA-namen</h3>
-      <p>De sleutelnaam is de naam van de CA. We volgen het schema van publieke CA's, met type en generatie: <em>SECOTRON Root CA R1</em>, <em>SECOTRON IM SSL CA X1</em>, <em>SECOTRON SSL Interception CA S1</em>.</p>
+      <span class="ic">🧭</span>
+      <h3>Nieuw: begeleide configuratie</h3>
+      <p><code>configure</code> test het token, de sleutel en een handtekening tegen Key Vault voordat hij de configuratie wegschrijft. Onbeheerd via VM-user data of MSI-eigenschappen; <code>--migrate</code> werkt oudere configuraties bij. <a href="https://docs.secotron.eu/ksp/get-started/unattended/" target="_blank" rel="noopener">Hoe &#8599;</a> (Engels)</p>
     </article>
   </div>
 </section>
@@ -100,7 +105,7 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     Microsoft FIPS 140-3 Level 3 halen, en Managed HSM voegt daar een HSM-pool
     voor u alleen aan toe, met uw eigen security domain (met deze provider: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers gezocht</a>). De opzet sluit aan op
     ISO/IEC 27001 (onder meer A.8.24), NIS2 artikel 21, CIS, CSA CCM, NIST en,
-    als de CA-sleutel binnen de scope valt, PCI DSS v4.0.1. Managed HSM kan
+    als de sleutel binnen de scope valt, PCI DSS v4.0.1. Managed HSM kan
     geschikt zijn voor een publiek vertrouwde uitgevende CA (CA/B Forum Baseline
     Requirements): stem dat af met uw auditor.
   </p>
@@ -121,15 +126,15 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     Verstevigd na een onafhankelijke security review:
   </p>
   <ul class="product-points">
-    <li><strong>Beperkte toegang:</strong> alleen SYSTEM, beheerders met verhoogde rechten en de accounts die u toelaat, kunnen een CA-sleutel gebruiken.</li>
+    <li><strong>Beperkte toegang:</strong> alleen SYSTEM, beheerders met verhoogde rechten en de accounts die u toelaat, kunnen een sleutel gebruiken.</li>
     <li><strong>Afgeschermde configuratie:</strong> het installatiepakket maakt de configuratiemap aan voor alleen SYSTEM en beheerders, en de provider weigert een configuratie die iemand anders kan wijzigen.</li>
     <li><strong>Geen geheimen in bestanden:</strong> een managed identity is aanbevolen; het secret van een service principal staat in de LSA-opslag van Windows.</li>
     <li><strong>Strikte allowlists:</strong> tokens gaan alleen naar Key Vault-, Managed HSM- en Entra ID-hosts van de Azure-clouds; elke bewerking heeft een tijdslimiet en handtekeningen worden lokaal gecontroleerd.</li>
   </ul>
   <div class="callout">
-    <strong>Behandel de CA-server als Tier 0.</strong> Code die op de CA-server
-    draait, of Azure-rollen waarmee iemand code op de VM kan uitvoeren, kunnen met
-    de CA-sleutel ondertekenen. Bescherm de CA-VM, de resourcegroep, de identity
+    <strong>Behandel de server als Tier 0.</strong> Code die erop draait, of
+    Azure-rollen waarmee iemand code op de VM kan uitvoeren, kunnen met zijn
+    sleutels ondertekenen. Bescherm de VM, de resourcegroep, de identity
     en de vault zoals uw domeincontrollers, beperk de toegang tot IMDS en schakel
     publieke toegang tot de vault uit. Zie het
     <a href="https://docs.secotron.eu/ksp/security/security-model/" target="_blank" rel="noopener">beveiligingsmodel &#8599;</a> (Engels).
@@ -182,8 +187,10 @@ description: "SECOTRON Azure Key Vault KSP — een Windows CNG Key Storage Provi
     controleren met <code>SHA256SUMS</code> en de attestatie. De
     C-runtime is statisch gelinkt, dus een Visual C++ Redistributable is niet
     nodig. Installeer
-    de MSI via <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>; via winget (<code>SECOTRON.AzureKeyVaultKSP</code>)
-    zodra het pakket daar beschikbaar is.
+    de MSI via <a href="https://github.com/SECOTRON/azure-key-vault-key-storage-provider/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+    of met <code>choco install secotron-akv-ksp</code>; via winget zodra het pakket
+    daar beschikbaar is
+    (<a href="https://docs.secotron.eu/ksp/get-started/install/" target="_blank" rel="noopener">installatieopties &#8599;</a>, Engels).
   </p>
 </section>
 
