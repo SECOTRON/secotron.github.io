@@ -61,7 +61,7 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
     <article class="service-card">
       <span class="ic">✍️</span>
       <h3>RSA and ECDSA</h3>
-      <p>RSA 2048 and 4096 (PKCS#1 v1.5, SHA-256/384/512) and ECDSA P-256, tested on software and HSM keys. Signatures are verified locally. RSA 3072, P-384 and P-521: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>.</p>
+      <p>RSA 2048, 3072 and 4096 (PKCS#1 v1.5, SHA-256/384/512) and ECDSA P-256 and P-384, tested in the VM matrix. Signatures are verified locally. P-521: <a href="https://docs.secotron.eu/ksp/testers-wanted/" target="_blank" rel="noopener">testers wanted</a>.</p>
     </article>
     <article class="service-card">
       <span class="ic">🪪</span>
@@ -147,8 +147,8 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   </p>
   <ul class="packages">
     <li>Standard &amp; Premium (HSM) vaults</li>
-    <li>RSA 2048 &amp; 4096, incl. 4096 on HSM</li>
-    <li>ECDSA P-256, software &amp; HSM</li>
+    <li>RSA 2048, 3072 &amp; 4096, incl. 4096 on HSM</li>
+    <li>ECDSA P-256 (software &amp; HSM) and P-384</li>
     <li>Standalone root CA</li>
     <li>Standalone subordinate CA</li>
     <li>Issue certificate · publish CRL · restart</li>
@@ -168,8 +168,8 @@ description: "SECOTRON Azure Key Vault KSP — a Windows CNG Key Storage Provide
   <div class="callout">
     <strong>🧪 Testers wanted.</strong> Implemented, but not yet validated on real
     infrastructure: Azure Arc-enabled servers, Managed HSM, sovereign clouds,
-    on-premises service principals, private endpoints and proxies, RSA 3072 and
-    ECDSA P-384 / P-521, other Windows Server versions, clustered AD CS,
+    on-premises service principals, private endpoints and proxies,
+    ECDSA P-521, other Windows Server versions, clustered AD CS,
     enterprise CA and OCSP in a production forest, new-key renewal on HSM keys,
     DNSSEC in real zones, key creation for certreq and code signing, applications that decrypt (S/MIME, CMS) and high
     signing volumes. Can you try one, even in a lab?
